@@ -17,13 +17,12 @@ const server = app.listen(PORT, () => {
   console.log('OSKOLKI server listening on port ' + PORT);
 });
 
-// PeerJS сигнальный эндпоинт по пути "/"
+// PeerJS сигнальный эндпоинт по пути /peerjs (его же указывает игра)
 const peerServer = ExpressPeerServer(server, {
-  path: '/',
   allow_discovery: true
 });
 
-app.use('/', peerServer);
+app.use('/peerjs', peerServer);
 
 peerServer.on('connection', (client) => {
   console.log('peer connected: ' + client.getId());
